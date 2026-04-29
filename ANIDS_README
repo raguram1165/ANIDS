@@ -1,0 +1,307 @@
+# 🚨 Autonomous Network Intrusion Detection System (ANIDS)
+
+## 📌 Overview
+
+ANIDS is a Python-based cybersecurity tool that monitors network traffic in real time, detects suspicious activities such as port scanning, and automatically blocks malicious IP addresses.
+
+This system combines:
+
+* Intrusion Detection System (IDS)
+* Intrusion Prevention System (IPS)
+
+---
+
+## 🎯 Features
+
+* 🔍 Real-time packet monitoring using Scapy
+* 🚨 Fast port scan detection
+* 🕵️ Slow (stealth) port scan detection
+* 🔔 Multi-layer alert system:
+
+  * Popup notifications
+  * Sound alerts
+  * Telegram alerts
+  * Log file recording
+* 🛡️ Automatic IP blocking using iptables
+* 🔄 Auto-unblock after a fixed duration
+* ✅ Whitelist support
+
+---
+
+## 🛠️ Technologies & Libraries Used
+
+### 🔹 Programming Language
+
+* Python 3
+
+### 🔹 External Libraries (Must Install)
+
+* scapy
+* requests
+
+### 🔹 Built-in Libraries (No Installation Needed)
+
+* time
+* datetime
+* os
+
+### 🔹 System Tools
+
+* iptables (Firewall)
+* Linux (Xubuntu / Ubuntu)
+* Telegram Bot API
+
+---
+
+## 📂 Project Structure
+
+ANIDS/
+├── final_ANIDS.py
+├── alerts.log
+├── README.md
+
+---
+
+## 💻 System Requirements
+
+* Linux (Ubuntu / Xubuntu recommended)
+* Python 3.x
+* Root privileges
+* Internet connection
+
+---
+
+# 🚀 Installation
+
+## 🔹 Step 1: Clone Repository
+
+git clone https://github.com/your-username/ANIDS.git
+cd ANIDS
+
+---
+
+## 🧪 Virtual Environment Setup (Recommended)
+
+Using a virtual environment helps isolate project dependencies.
+
+### 🔹 Install venv (if needed)
+
+sudo apt install python3-venv
+
+---
+
+### 🔹 Create Environment
+
+python3 -m venv venv
+
+---
+
+### 🔹 Activate Environment
+
+source venv/bin/activate
+
+---
+
+## 🔹 Step 2: Install Python Libraries
+
+pip install scapy requests
+
+---
+
+## 🔹 Step 3: Install Required System Tools
+
+sudo apt update
+sudo apt install iptables nmap
+
+(Optional for sound alerts)
+sudo apt install pulseaudio-utils
+
+---
+
+# ⚠️ IMPORTANT CONFIGURATION (MUST DO)
+
+Open the file:
+nano final_ANIDS.py
+
+Update the following:
+
+### 🔹 Telegram Bot Token
+
+BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN"
+
+---
+
+### 🔹 Telegram Chat ID
+
+CHAT_ID = "YOUR_CHAT_ID"
+
+---
+
+### 🔹 Username
+
+USER = "your_username"
+
+Check using:
+whoami
+
+---
+
+### 🔹 Whitelist
+
+WHITELIST = ["127.0.0.1"]
+
+---
+
+### 🔹 Block Duration
+
+BLOCK_DURATION = 60
+
+---
+
+# ▶️ Running the Program
+
+## 🔹 Manual Run
+
+sudo python3 final_ANIDS.py
+
+---
+
+## 🔹 Expected Output
+
+🔥 UNIVERSAL ANIDS STARTED
+Monitoring interfaces: [...]
+Your IPs: [...]
+
+---
+
+# ⚙️ Automation (Systemd Service)
+
+## 🔹 Create Service
+
+sudo nano /etc/systemd/system/anids.service
+
+Paste:
+
+[Unit]
+Description=ANIDS System
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/your-username/ANIDS/final_ANIDS.py
+Restart=always
+User=root
+
+Environment=DISPLAY=:0.0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+
+[Install]
+WantedBy=multi-user.target
+
+---
+
+## 🔹 IMPORTANT (Update Path)
+
+Use:
+realpath final_ANIDS.py
+
+Replace path accordingly.
+
+---
+
+## 🔹 Enable & Start
+
+sudo systemctl daemon-reload
+sudo systemctl enable anids.service
+sudo systemctl start anids.service
+
+---
+
+## 🔹 Check Status
+
+sudo systemctl status anids.service
+
+---
+
+# 🧪 Testing
+
+## 🔹 Fast Scan
+
+nmap -p 1-100 <your-ip>
+
+## 🔹 Slow Scan
+
+nmap -T1 -p 1-50 <your-ip>
+
+---
+
+## 🔹 Expected Result
+
+* Attack detected
+* Alert generated
+* IP blocked
+* Log updated
+
+---
+
+# 📁 Output
+
+alerts.log
+
+Example:
+2026-04-13 - 🚨 ANIDS ALERT 🚨 IP: 192.168.1.5 Type: Fast Port Scan
+
+---
+
+# 🛡️ Firewall Control
+
+sudo iptables -L
+sudo iptables -F
+
+---
+
+# ⚠️ Troubleshooting
+
+## ❌ Permission Error
+
+sudo python3 final_ANIDS.py
+
+---
+
+## ❌ Service Not Starting
+
+journalctl -u anids.service
+
+---
+
+## ❌ No Packet Capture
+
+ip a
+
+---
+
+# ⚠️ Limitations
+
+* Only TCP-based detection
+* No advanced attack classification
+* Popup depends on GUI session
+
+---
+
+# 🔮 Future Enhancements
+
+* Brute force detection
+* SYN flood detection
+* ICMP flood detection
+
+---
+
+# 📜 License
+
+Educational purpose only
+
+---
+
+# 🙌 Author
+
+Cybersecurity Student Project
